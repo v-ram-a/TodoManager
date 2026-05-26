@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+About Us
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+
+        <h1 class="display-3 fw-bold">
+            About Us
+        </h1>
+
+        <p class="lead text-muted">
+            Organize your work, manage your tasks, and improve productivity.
+        </p>
+
+    </div>
+
+    <!-- Main About Card -->
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden position-relative">
+
+        <!-- Decorative Top Right Circle -->
+        <div 
+            class="position-absolute rounded-circle"
+            style="
+                width: 250px;
+                height: 250px;
+                background-color: #5eace3;
+                top: -100px;
+                right: -100px;
+                opacity: 0.4;
+            ">
+        </div>
+
+        <!-- Decorative Bottom Left Circle -->
+        <div 
+            class="position-absolute rounded-circle"
+            style="
+                width: 180px;
+                height: 180px;
+                background-color: #abd4f2;
+                bottom: -80px;
+                left: -80px;
+                opacity: 0.3;
+            ">
+        </div>
+
+        <div class="row g-0 position-relative">
+
+            <!-- Left Section -->
+            <div 
+                class="col-md-5 d-flex flex-column justify-content-center p-5 text-dark"
+                style="
+                  background:
+                  radial-gradient(circle at top left, #7fe5ef, transparent 40%),
+                  radial-gradient(circle at bottom right, #9af0f5, transparent 40%),
+                  linear-gradient(135deg, #8de8ef, #b8f6f7);"
+            >
+
+                <h2 class="fw-bold mb-2">
+                    Who We Are
+                </h2>
+
+                <p class="fs-5">
+                    TodoManager is a simple and efficient task management platform
+                    designed to help users stay organized and productive in their
+                    daily lives.
+                </p>
+
+                <p>
+                    Our goal is to provide a clean and user-friendly experience
+                    for managing personal and professional tasks.
+                </p>
+
+                <h2 class="fw-bold mb-2 mt-4"> Our Mission </h2>
+                <p class="fs-5">
+                    To simplify task management and help people achieve more every day.
+                </p>
+
+            </div>
+
+            <!-- Right Section -->
+            <div class="col-md-7 bg-light p-5">
+
+                <h2 class="fw-bold mb-4">
+                    What We Provide
+                </h2>
+
+                <!-- Features -->
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm rounded-4">
+                            <div class="card-body">
+
+                                <h4 class="fw-bold mb-3">
+                                    Task Management
+                                </h4>
+
+                                <p class="text-muted">
+                                    Easily create, update, and organize your daily tasks.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm rounded-4">
+                            <div class="card-body">
+
+                                <h4 class="fw-bold mb-3">
+                                    Productivity
+                                </h4>
+
+                                <p class="text-muted">
+                                    Stay focused and complete your goals efficiently.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm rounded-4">
+                            <div class="card-body">
+
+                                <h4 class="fw-bold mb-3">
+                                    Clean Interface
+                                </h4>
+
+                                <p class="text-muted">
+                                    Modern and responsive UI for a better user experience.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm rounded-4">
+                            <div class="card-body">
+
+                                <h4 class="fw-bold mb-3">
+                                    Easy Access
+                                </h4>
+
+                                <p class="text-muted">
+                                    Access your tasks quickly from anywhere and anytime.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Meet The Team -->
+    <div class="mt-5">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Meet The Team
+            </h2>
+
+            <p class="text-muted fs-5">
+                The people behind TodoManager
+            </p>
+
+        </div>
+
+        <!-- Team Images -->
+        <div class="d-flex justify-content-center align-items-center gap-5 flex-wrap">
+
+            <!-- Member 1 -->
+            <div class="text-center">
+
+                <img 
+                    src="{% static 'image/person.png' %}"
+                    class="rounded-circle shadow-sm mb-3"
+                    width="150"
+                    height="150"
+                    style="object-fit: cover;"
+                >
+
+                <h5 class="fw-bold mb-1">
+                    Amar
+                </h5>
+
+                <p class="text-muted">
+                    Founder
+                </p>
+
+            </div>
+
+            <!-- Member 2 -->
+            <div class="text-center">
+
+                <img 
+                    src="{% static 'image/person.png' %}"
+                    class="rounded-circle shadow-sm mb-3"
+                    width="150"
+                    height="150"
+                    style="object-fit: cover;"
+                >
+
+                <h5 class="fw-bold mb-1">
+                    Team Member
+                </h5>
+
+                <p class="text-muted">
+                    UI Designer
+                </p>
+
+            </div>
+
+            <!-- Member 3 -->
+            <div class="text-center">
+
+                <img 
+                    src="{% static 'image/person.png' %}"
+                    class="rounded-circle shadow-sm mb-3"
+                    width="150"
+                    height="150"
+                    style="object-fit: cover;"
+                >
+
+                <h5 class="fw-bold mb-1">
+                    Team Member
+                </h5>
+
+                <p class="text-muted">
+                    Developer
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

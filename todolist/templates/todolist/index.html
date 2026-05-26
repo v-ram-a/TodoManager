@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}
+    Todo List
+{% endblock %}
+
+{% comment %} {% block headline %}
+  Welcome to the {{ page }} of TodoManager App.
+{% endblock headline %} {% endcomment %}
+
+{% block content %}
+<div class="container mt-5">
+
+    {%for message in messages %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{message}}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+      <br>
+  <form method="post">
+    {% csrf_token %}
+    <!-- Form Section -->
+    <div class="mb-4">
+      <label class="form-label">Task Name</label>
+      <input type="text" class="form-control" name="task" placeholder="Enter task name">
+    </div>
+
+    <div class="mb-4">
+      <label type="text" class="form-label" placeholder="Describe your task...">Description</label>
+      <textarea class="form-control" name="description"></textarea>
+    </div>
+
+    <button
+    class="btn text-dark fw-semibold px-4 py-2 border-0 rounded-pill shadow-sm"
+    style="
+    background:
+    linear-gradient(135deg, #6fe0e9, #b8f6f7);
+    ">
+    Add Task
+    </button> <br> <br>
+  </form>
+  <div>
+    <style>
+      #task-table thead tr {
+        background: linear-gradient(135deg, #6fe0e9, #b8f6f7) !important;
+      }
+      #task-table thead th {
+        background: transparent !important;
+      }
+    </style>
+    <table class="table" id="task-table">
+      <colgroup>
+        <col style="width: 30%">
+        <col style="width: 30%">
+        <col style="width: 10%">
+        <col style="width: 10%">
+        <col style="width: 10%">
+        <col style="width: 10%">
+      </colgroup>
+      <thead>
+        <tr>
+          {% comment %} <th scope="col">#</th> {% endcomment %}
+          <th>Task Name</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Edit Task</th>
+          <th>Edit Description</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in all_tasks %} 
+        {% if task.is_completed %}
+        <tr class="table-success">
+          {% comment %} <th scope="row">{{ forloop.counter }}</th> {% endcomment %}
+          <td> {{task.task}} | {{ task.id }} </td>
+          <td>{{task.description}}</td>
+          <td><a href="{% url 'pending' task.id %}" title="Click to mark as Pending." ><button type="button" class="btn btn-success">Done</button></a></td>
+          <td><a href="{% url 'edit_task' task.id %}"><button type="button" class="btn btn-warning">Edit</button></a></td>
+          <td><a href="{% url 'edit_desc' task.id %}"><button type="button" class="btn btn-warning">Edit</button></a></td>
+          <td><a href="{% url 'delete_task' task.id %}"><button type="button" class="btn btn-danger">Delete</button></a></td>
+        </tr>
+        {% else %}
+          <tr>
+            {% comment %} <th scope="row">{{ forloop.counter }}</th> {% endcomment %}
+            <td> {{task.task}} ({{ task.id }}) </td>
+            <td>{{task.description}}</td>
+            <td><a href="{% url 'complete' task.id %}" title="Click to mark as Done." ><button type="button" class="btn btn-secondary">Pending</button></a></td>
+            <td><a href="{% url 'edit_task' task.id %}"><button type="button" class="btn btn-warning">Edit</button></a></td>
+            <td><a href="{% url 'edit_desc' task.id %}"><button type="button" class="btn btn-warning">Edit</button></a></td>
+            <td><a href="{% url 'delete_task' task.id %}"><button type="button" class="btn btn-danger">Delete</button></a></td>
+          </tr>
+        {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+    <nav aria-label="Page navigation">
+      <ul class="pagination justify-content-end">
+
+        <!-- First -->
+        {% if all_tasks.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page=1">&laquo;&laquo;</a>
+        </li>
+        {% endif %}
+
+        <!-- Previous -->
+        {% if all_tasks.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ all_tasks.previous_page_number }}">
+            &laquo;
+          </a>
+        </li>
+        {% endif %}
+
+        <!-- Smart Page Numbers (3 only) -->
+        {% for num in all_tasks.paginator.page_range %}
+          {% if num >= all_tasks.number|add:'-1' and num <= all_tasks.number|add:'1' %}
+            <li class="page-item {% if all_tasks.number == num %}active{% endif %}">
+              <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+
+        <!-- Next -->
+        {% if all_tasks.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ all_tasks.next_page_number }}">
+            &raquo;
+          </a>
+        </li>
+        {% endif %}
+
+        <!-- Last -->
+        {% if all_tasks.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ all_tasks.paginator.num_pages }}">
+            &raquo;&raquo;
+          </a>
+        </li>
+        {% endif %}
+
+      </ul>
+    </nav>
+  </div>
+</div>
+{% endblock content %}
+

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Edit Description
+{% endblock %}
+
+{% block content %}
+<div class="container">
+<form method="post">
+  {% csrf_token %}
+  <!-- Form Section -->
+  <div class="mb-4">
+    <label type="text" class="form-label" placeholder="Describe your task...">Description</label>
+    <textarea name="description" class="form-control" > {{ task_obj.description }} </textarea>
+  </div>
+  <button type="submit" class="btn btn-primary mb-4">Update Description</button>
+</form>
+</div>
+{% endblock content %}
+
+  {% comment %} <div class="mb-4">
+    <label class="form-label">Description</label>
+    <input type="text" class="form-control" name="decription" placeholder="{{task_obj.description}}" value="{{task_obj.description}}">
+  </div> {% endcomment %}

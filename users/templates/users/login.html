@@ -1,0 +1,314 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Sign In
+{% endblock title %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center align-items-center min-vh-100">
+
+        <div class="col-lg-10">
+
+            <div class="card border-0 shadow-lg rounded-5 overflow-hidden position-relative">
+
+                <!-- Decorative Circle -->
+                <div 
+                    class="position-absolute rounded-circle"
+                    style="
+                        width: 300px;
+                        height: 300px;
+                        background: rgba(255,255,255,0.25);
+                        top: -120px;
+                        left: -120px;
+                        z-index: 1;
+                    "
+                >
+                </div>
+
+                <div class="row g-0">
+
+                    <!-- LEFT SIDE -->
+                    <div 
+                        class="col-md-5 text-dark p-5 d-flex flex-column justify-content-center position-relative overflow-hidden"
+                        style="
+                        background:
+                        radial-gradient(circle at left, #7fe5ef, transparent 35%),
+                        radial-gradient(circle at right, #9af0f5, transparent 35%),
+                        linear-gradient(135deg, #8de8ef, #b8f6f7);
+                        min-height: 700px;
+                        "
+                    >
+
+                        <!-- Blur Circle -->
+                        <div
+                            class="position-absolute rounded-circle"
+                            style="
+                                width: 220px;
+                                height: 220px;
+                                background: rgba(255,255,255,0.2);
+                                bottom: -80px;
+                                right: -50px;
+                                z-index: 1;
+                                {% comment %} filter: blur(10px); {% endcomment %}
+                            "
+                        >
+                        </div>
+
+                        <div class="position-relative z-2">
+
+                            <h1 class="display-4 fw-bold mb-4">
+                                Welcome Back
+                            </h1>
+
+                            <p class="fs-4 mb-5">
+                                Sign in and continue managing your daily tasks efficiently.
+                            </p>
+
+                            <!-- Features -->
+                            <div class="mt-5">
+
+                                <div class="d-flex align-items-center mb-4">
+
+                                    <div
+                                        class="rounded-circle bg-white shadow-sm me-4"
+                                        style="width:18px; height:18px;"
+                                    >
+                                    </div>
+
+                                    <p class="mb-0 fs-5 fw-semibold">
+                                        Track daily tasks
+                                    </p>
+
+                                </div>
+
+                                <div class="d-flex align-items-center mb-4">
+
+                                    <div
+                                        class="rounded-circle bg-white shadow-sm me-4"
+                                        style="width:18px; height:18px;"
+                                    >
+                                    </div>
+
+                                    <p class="mb-0 fs-5 fw-semibold">
+                                        Stay productive
+                                    </p>
+
+                                </div>
+
+                                <div class="d-flex align-items-center">
+
+                                    <div
+                                        class="rounded-circle bg-white shadow-sm me-4"
+                                        style="width:18px; height:18px;"
+                                    >
+                                    </div>
+
+                                    <p class="mb-0 fs-5 fw-semibold">
+                                        Access from anywhere
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT SIDE -->
+                    <div class="col-md-7 bg-white p-5 position-relative overflow-hidden">
+
+                        <!-- Fluid Shapes -->
+                        <div
+                            class="position-absolute rounded-circle"
+                            style="
+                                width: 300px;
+                                height: 300px;
+                                background:
+                                linear-gradient(135deg, #8de8ef, #b8f6f7);
+                                opacity: 0.15;
+                                top: -80px;
+                                right: -100px;
+                                z-index: 1;
+                                {% comment %} filter: blur(10px); {% endcomment %}
+                            "
+                        >
+                        </div>
+
+                        <div
+                            class="position-absolute rounded-circle"
+                            style="
+                                width: 180px;
+                                height: 180px;
+                                background:
+                                linear-gradient(135deg, #8de8ef, #b8f6f7);
+                                opacity: 0.15;
+                                bottom: -50px;
+                                left: -50px;
+                                z-index: 1;
+                                {% comment %} filter: blur(8px); {% endcomment %}
+                            "
+                        >
+                        </div>
+
+                        <div class="position-relative z-2">
+
+                            <!-- Top Buttons -->
+                            <div class="d-flex justify-content-end mb-5">
+
+                                <a
+                                    href="#"
+                                    class="btn text-dark fw-semibold px-4 py-2 border-0 rounded-pill shadow-sm me-3"
+                                    style="
+                                    background:
+                                    linear-gradient(135deg, #8de8ef, #b8f6f7);
+                                    "
+                                >
+                                    Sign In
+                                </a>
+
+                                <a
+                                    href="{% url 'users:register' %}"
+                                    class="btn btn-light rounded-pill px-4 py-2 fw-semibold shadow-sm"
+                                >
+                                    Sign Up
+                                </a>
+
+                            </div>
+
+                            <!-- Heading -->
+                            <div class="text-center mb-5">
+
+                                <h1 class="display-5 fw-bold mb-3">
+                                    Sign In
+                                </h1>
+
+                                <p class="text-muted fs-5">
+                                    Login to continue using TodoManager
+                                </p>
+
+                            </div>
+
+                            <!-- Form -->
+                            <form method="POST">
+
+                                {% csrf_token %}
+
+                                <!-- Username -->
+                                <div class="mb-4">
+
+                                    <label class="form-label fw-semibold">
+                                        Username
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="username"
+                                        class="form-control form-control-lg rounded-4"
+                                        placeholder="Enter username"
+                                        required
+                                    >
+
+                                </div>
+
+                                <!-- Password -->
+                                <div class="mb-4">
+
+                                    <label class="form-label fw-semibold">
+                                        Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        name="password"
+                                        class="form-control form-control-lg rounded-4"
+                                        placeholder="Enter password"
+                                        required
+                                    >
+
+                                </div>
+
+                                <!-- Remember Me -->
+                                <div class="d-flex justify-content-between align-items-center mb-5">
+
+                                    <div class="form-check">
+
+                                        <input
+                                            class="form-check-input"
+                                            type="checkbox"
+                                            id="rememberMe"
+                                            name="remember_me"
+                                        >
+
+                                        <label 
+                                            class="form-check-label"
+                                            for="rememberMe"
+                                        >
+                                            Remember Me
+                                        </label>
+
+                                    </div>
+
+                                    <a
+                                        href="{% url 'users:forgot_password' %}"
+                                        class="text-decoration-none fw-semibold"
+                                    >
+                                        Forgot Password?
+                                    </a>
+
+                                </div>
+
+                                <!-- Button -->
+                                <div class="text-end">
+
+                                    <button
+                                        type="submit"
+                                        class="btn text-dark fw-semibold px-5 py-3 border-0 rounded-pill shadow"
+                                        style="
+                                        background:
+                                        linear-gradient(135deg, #8de8ef, #b8f6f7);
+                                        "
+                                    >
+                                        Sign In
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                            <!-- Bottom Text -->
+                            <div class="text-center mt-5">
+
+                                <p class="text-muted fs-5 mb-0">
+
+                                    Don't have an account?
+
+                                    <a
+                                        href="{% url 'users:register' %}"
+                                        class="fw-semibold text-decoration-none"
+                                    >
+                                        Create Account
+                                    </a>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}
